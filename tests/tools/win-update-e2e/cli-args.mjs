@@ -27,8 +27,9 @@ Required:
 
 Options:
   --install-dir <path>     Isolated-install mode: install the test build into
-                           <path> instead of the default per-user location,
-                           leaving a developer's REAL Orca install untouched.
+                           <path> instead of the default per-user location.
+                           Refused while a per-user Orca install is registered
+                           elsewhere: the installer would uninstall it first.
                            The path must be absolute and contain NO SPACES (the
                            NSIS /D override cannot be quoted), must not be the
                            default install location, and must not point at a
@@ -43,8 +44,7 @@ Options:
                            is NOT restored). Without this flag the harness
                            refuses to run when an install exists, to protect a
                            developer's real Orca. Clean machines (CI/VM) never
-                           need it. Ignored in --install-dir mode, which never
-                           touches the real install.
+                           need it. Ignored in --install-dir mode.
   --keep-install           Skip teardown/uninstall (leaves the app installed)
   --asset-pattern <glob>   gh release asset glob (default: *windows-setup.exe)
   --soak-seconds <n>       Post-relaunch window watch duration (default: 180)

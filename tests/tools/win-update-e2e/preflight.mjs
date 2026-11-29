@@ -1,11 +1,13 @@
-// Refuse unrelated live Orca app processes before installer/process work; target-scoped isolated mode leaves real installs/apps elsewhere untouched.
+// Refuse unrelated live Orca app processes before installer/process work; isolated mode refuses a machine with a registered per-user install.
 
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { assertWin32, isElevated } from './platform-guard.mjs'
 import { runCommandSync } from './powershell-runner.mjs'
 import { captureBaseline } from './window-watch.mjs'
 import { locateInstalledExe } from './installer-steps.mjs'
 import { findDaemonProcesses } from './daemon-processes.mjs'
+import { discoverInstallRegistryState } from './registry-shortcut-backup.mjs'
 
 // Find app processes by excluding daemon-entry.js from Orca.exe command lines; exe path scopes isolated-target refusals.
 export function findAppProcesses() {
@@ -65,6 +67,23 @@ export function preflight({ baselinePath, allowExistingInstall = false, installD
       'Running elevated. A per-user oneClick install does not need elevation; ' +
         'an elevated run can install to an unexpected profile.'
     )
+  }
+
+  if (isolated) {
+    // The oneClick installer uninstalls the registered per-user install before installing to /D,
+    // so /D isolation would delete that install and stop its running app.
+    const registered = discoverInstallRegistryState().installLocation
+    if (
+      registered &&
+      !isPathUnder(registered, installDir) &&
+      existsSync(path.join(registered, 'Orca.exe'))
+    ) {
+      throw new Error(
+        `Refusing to run: a per-user Orca install is registered at ${registered}. The installer ` +
+          `uninstalls it before installing to --install-dir, which deletes it and stops its ` +
+          `running app. Run on a machine without a per-user Orca install (a CI runner or VM).`
+      )
+    }
   }
 
   const appProcesses = findAppProcesses()

@@ -84,20 +84,24 @@ Uninstall behavior at teardown follows ownership:
   wrong. It prints a prominent note that the machine now has the `--to` version
   and the prior build was not restored.
 
-## Isolated install mode (developer machines)
+## Isolated install mode
 
 On a clean CI/VM the harness installs into the default per-user location
-(`%LOCALAPPDATA%\Programs\Orca`). A developer's box already has a real Orca there,
-and the safety guards above would (correctly) refuse to run. **Isolated mode**
-(`--install-dir <path>`) lets the harness run on that box without disturbing the
-real install.
+(`%LOCALAPPDATA%\Programs\Orca`). **Isolated mode** (`--install-dir <path>`)
+installs into a separate directory instead.
+
+**It does not protect a real install.** Before installing to `/D`, the oneClick
+installer uninstalls the per-user install registered in HKCU: on a developer's box
+that deletes the real Orca and stops its running app. Preflight therefore refuses
+isolated mode while a per-user install with its `Orca.exe` is registered outside
+`--install-dir`. Run the harness on a CI runner or VM.
 
 **The /D mechanism.** electron-builder's NSIS honors the standard NSIS `/D=<path>`
 override for the install _directory_ (`node_modules/app-builder-lib/templates/nsis/multiUser.nsh`).
 `/D` is special: it must be the **last** argument and **cannot be quoted**, so the
 path must be absolute and **spaces-free** (validated by `validateInstallDir`). The
-installer's kill-sweep only matches processes under its own `$INSTDIR`, so a
-separate directory never touches the real install's app or daemon processes.
+installer's kill-sweep only matches processes under its own `$INSTDIR`, but the
+uninstall of the registered install described above still reaches that install.
 
 **Why registry/shortcut backup-restore exists.** `/D` relocates _files only_.
 Regardless of `/D`, the installer writes `InstallLocation` + the uninstall entry to
