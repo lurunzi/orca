@@ -25187,6 +25187,15 @@
       "currentLogin": "現在の agy ログイン",
       "currentNotSaved": "現在の agy ログイン · 未保存",
       "noEmailNotSaved": "agy からメールアドレスが返されませんでした · 未保存",
+      "adcAuth": "AGY_ADC_AUTH が設定されているため、agy とチャットは gcloud を使います · Google アカウントを使うには解除してください",
+      "adcAuthTerminal": "AGY_ADC_AUTH が設定されているため、ターミナルの agy は gcloud を使います · Google アカウントを使うには解除してください",
+      "adcTitle": "gcloud 認証情報",
+      "environment": "環境変数",
+      "googleLogin": "Google ログイン",
+      "expired": "期限切れ",
+      "expiredUnused": "{{date}} に期限切れ · 未保存",
+      "expiredOn": "{{date}} に期限切れ",
+      "signInAgain": "もう一度サインイン",
       "saveShort": "保存",
       "chatTitle": "Antigravity チャット",
       "terminalTitle": "ターミナルの agy",
@@ -28947,7 +28956,8 @@
       "generic": "問題が発生しました。再試行してください。",
       "avatarHomeUnreadable": "保存された画像を読み取れませんでした。もう一度選択してください。",
       "folderNotOwned": "このボットのフォルダーを確認できませんでした。",
-      "avatarInvalid": "その画像は使用できませんでした。PNG または JPG の画像を選んでください。"
+      "avatarInvalid": "その画像は使用できませんでした。PNG または JPG の画像を選んでください。",
+      "avatarTooBusy": "その画像は細部が多すぎるため送信できません。よりシンプルな画像をお試しください。"
     },
     "slack": {
       "setup": {

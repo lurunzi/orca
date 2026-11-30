@@ -25779,6 +25779,15 @@
       "currentLogin": "Current agy login",
       "currentNotSaved": "Current agy login · not saved",
       "noEmailNotSaved": "agy didn't report an email · not saved",
+      "adcAuth": "AGY_ADC_AUTH is set, so agy and chats use gcloud · unset it to use a Google account",
+      "adcAuthTerminal": "AGY_ADC_AUTH is set, so agy in the terminal uses gcloud · unset it to use a Google account",
+      "adcTitle": "gcloud credentials",
+      "environment": "Environment",
+      "googleLogin": "Google login",
+      "expired": "Expired",
+      "expiredUnused": "Expired {{date}} · not saved",
+      "expiredOn": "Expired {{date}}",
+      "signInAgain": "Sign in again",
       "saveShort": "Save",
       "chatTitle": "Antigravity Chat",
       "terminalTitle": "agy in the terminal",
@@ -28101,6 +28110,7 @@
       "avatarHomeUnreadable": "Couldn't read the saved picture. Choose it again.",
       "folderNotOwned": "Couldn't verify this bot's folder.",
       "avatarInvalid": "That picture could not be used. Pick a PNG or JPG image.",
+      "avatarTooBusy": "That image has too much detail to send. Try a simpler one.",
       "unsavedDrafts": "Its folder has unsaved editor changes. Save or close them, then delete again."
     },
     "slack": {
