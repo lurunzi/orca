@@ -7,6 +7,7 @@ import { afterAll, vi } from 'vitest'
 const VITEST_INTERNAL = /\/vitest\/dist\/|\/@vitest\/|vitest-virtual-/
 // Registries their owners create on first use and look up again on every access.
 const LAZY_GLOBAL_REGISTRY = /^(?:Symbol\(orca\.|__zod_global)/
+const VITEST_GLOBAL = /^(?:__vitest|Symbol\(vitest)/
 const PROCESS_KEYS = ['platform', 'arch', 'execPath', 'argv', 'exitCode', 'env']
 
 function resetNode(node) {
@@ -107,9 +108,28 @@ function installOnce(mocker) {
   return state
 }
 
+// A global that appears after one file's reset (a late import, a socket tail) would otherwise join the
+// next file's snapshot and outlive every later file in the worker, so drop it before snapshotting.
+function dropGlobalsFromBetweenFiles(workerState) {
+  workerState.workerGlobalKeys ??= new Set(Reflect.ownKeys(globalThis))
+  for (const key of Reflect.ownKeys(globalThis)) {
+    const name = String(key)
+    if (
+      !workerState.workerGlobalKeys.has(key) &&
+      !LAZY_GLOBAL_REGISTRY.test(name) &&
+      !VITEST_GLOBAL.test(name)
+    ) {
+      Reflect.deleteProperty(globalThis, key)
+    }
+  }
+}
+
 const mocker = globalThis.__vitest_mocker__
 const state = mocker ? installOnce(mocker) : undefined
 state?.pendingTimers.clear()
+if (state) {
+  dropGlobalsFromBetweenFiles(state)
+}
 
 const initialGlobals = Object.getOwnPropertyDescriptors(globalThis)
 const initialProcess = Object.fromEntries(
