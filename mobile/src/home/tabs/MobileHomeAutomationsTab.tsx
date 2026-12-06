@@ -53,7 +53,7 @@ export function MobileHomeAutomationsTab(props: {
 }) {
   const t = useMobileTranslation()
   const styles = useThemedStyles(stylesSheet)
-  const { host, pick } = useHomeTabHost(props.hosts, props.connectedHosts)
+  const { host, pick } = useHomeTabHost('automations', props.hosts, props.connectedHosts)
   const hostId = host?.id ?? null
   const { onHostChange } = props
   useEffect(() => {
